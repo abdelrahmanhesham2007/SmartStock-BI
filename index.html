@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartStock BI | Inventory & Analytics</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" aria-label="SmartStock BI dashboard">
+        <div class="logo"><span></span><span></span><span></span></div>
+        <div><strong>SmartStock<span> BI</span></strong><small>Inventory & analytics</small></div>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-link" data-page="inventory"><span class="nav-icon">▤</span> Inventory <span id="nav-alerts" class="notification"></span></button>
+        <button class="nav-link" data-page="sales"><span class="nav-icon">⇄</span> Sales</button>
+        <button class="nav-link" data-page="analytics"><span class="nav-icon">◫</span> BI & Forecast</button>
+      </nav>
+      <div class="side-bottom">
+        <div class="workspace-label"><div class="avatar">S</div><div><strong>Smart Retail</strong><small>Local demo store</small></div></div>
+        <button class="reset-button" id="reset-demo">↺ Reset sample data</button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><button id="menu-toggle" class="icon-button mobile-only" aria-label="Toggle navigation">☰</button><span id="breadcrumb">Overview</span></div><div class="top-right"><span class="local-label"><i></i> Local demo</span><span id="today"></span></div></header>
+      <section id="dashboard" class="page active">
+        <div class="page-heading"><div><p class="eyebrow">STORE PERFORMANCE</p><h1>Inventory overview</h1><p>Monitor stock, sales and replenishment in one place.</p></div><button class="button primary" data-action="sale">+ Record sale</button></div>
+        <div id="stats" class="stats-grid"></div>
+        <div class="dashboard-grid">
+          <article class="card trend-card"><div class="card-heading"><div><h2>Sales revenue</h2><p>Last 7 days · EGP</p></div><span class="legend"><i></i> Revenue</span></div><div id="sales-chart" class="sales-chart"></div></article>
+          <article class="card alert-card"><div class="card-heading"><div><h2>Stock to reorder</h2><p>At or below reorder level</p></div><span class="alert-icon">!</span></div><div id="low-stock-list" class="alert-list"></div><button class="text-button" data-action="low-stock">View low-stock inventory →</button></article>
+        </div>
+        <div class="dashboard-grid lower-grid">
+          <article class="card"><div class="card-heading"><div><h2>Top-selling products</h2><p>Units sold in the last 7 days</p></div><button class="text-button" data-page="analytics">View analytics →</button></div><div id="top-products"></div></article>
+          <article class="card"><div class="card-heading"><div><h2>Recent sales</h2><p>Latest recorded transactions</p></div><button class="text-button" data-page="sales">All sales →</button></div><div id="recent-sales"></div></article>
+        </div>
+      </section>
+      <section id="inventory" class="page" hidden>
+        <div class="page-heading"><div><p class="eyebrow">PRODUCT MANAGEMENT</p><h1>Inventory</h1><p>Track stock levels, pricing and reorder thresholds.</p></div><button class="button primary" data-action="add">+ Add product</button></div>
+        <article class="card table-card"><div class="toolbar"><div class="search-wrap"><span>⌕</span><input id="product-search" type="search" placeholder="Search products or SKU..." aria-label="Search products"></div><select id="category-filter" aria-label="Filter category"><option value="">All categories</option></select><select id="stock-filter" aria-label="Filter stock"><option value="">All stock levels</option><option value="low">Low stock</option><option value="healthy">Healthy stock</option></select><button class="button secondary" id="export-inventory">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Product / SKU</th><th>Category</th><th>On hand</th><th>Reorder at</th><th>Sell price</th><th>Status</th><th>Actions</th></tr></thead><tbody id="inventory-body"></tbody></table></div><div class="table-footer" id="inventory-footer"></div></article>
+      </section>
+      <section id="sales" class="page" hidden>
+        <div class="page-heading"><div><p class="eyebrow">SALES TRACKING</p><h1>Sales transactions</h1><p>Record sales and automatically deduct sold units from inventory.</p></div><button class="button primary" data-action="sale">+ Record sale</button></div>
+        <div id="sale-stats" class="stats-grid three"></div>
+        <article class="card table-card"><div class="toolbar"><div class="search-wrap"><span>⌕</span><input type="search" id="sales-search" placeholder="Search transactions..." aria-label="Search sales"></div><button class="button secondary" id="export-sales">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Product</th><th>Quantity</th><th>Unit price</th><th>Revenue</th><th>Gross profit</th></tr></thead><tbody id="sales-body"></tbody></table></div><div class="table-footer" id="sales-footer"></div></article>
+      </section>
+      <section id="analytics" class="page" hidden>
+        <div class="page-heading"><div><p class="eyebrow">BUSINESS INTELLIGENCE</p><h1>Analytics & demand forecast</h1><p>Use recorded sales to understand performance and plan replenishment.</p></div><button class="button secondary" id="export-forecast">Export forecast CSV</button></div>
+        <div id="analytics-stats" class="stats-grid three"></div>
+        <article class="card"><div class="card-heading"><div><h2>7-day demand forecast</h2><p>Simple average of units sold over the last 7 days, projected for the next 7 days.</p></div></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Units sold (7d)</th><th>Daily average</th><th>Next 7 days</th><th>On hand</th><th>Suggested reorder</th></tr></thead><tbody id="forecast-body"></tbody></table></div><p class="footnote">Suggested reorder = max(0, forecast + reorder threshold − on-hand stock). This is a basic demonstration, not a validated forecasting model.</p></article>
+        <article class="card analytics-card"><div class="card-heading"><div><h2>Revenue by product</h2><p>Last 7 days · EGP</p></div></div><div id="revenue-products"></div></article>
+      </section>
+      <footer class="footer">SmartStock BI · Nile University project demo · Sample data stored locally in your browser</footer>
+    </main>
+  </div>
+  <dialog id="action-dialog">
+    <form id="action-form">
+      <div class="dialog-heading"><h2 id="dialog-title">Record sale</h2><button type="button" class="icon-button" id="close-dialog" aria-label="Close dialog">×</button></div>
+      <div id="dialog-fields"></div>
+      <p id="form-error" class="error" aria-live="polite"></p>
+      <div class="dialog-actions"><button type="button" class="button secondary" id="cancel-dialog">Cancel</button><button class="button primary" id="submit-action" type="submit">Save</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
